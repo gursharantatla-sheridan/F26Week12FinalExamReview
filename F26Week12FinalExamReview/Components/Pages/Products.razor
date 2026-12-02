@@ -25,7 +25,7 @@
     <!-- Category dropdown -->
     <div class="col-md-4">
         <label>Filter by Category:</label>
-        <select class="form-select">
+        <select class="form-select" @onchange="OnCategoryChanged">
             <option value="0">-- All Categories --</option>
             <!-- add a foreach loop here to add categories to the dropdown -->
             @foreach (var c in categories)
@@ -74,11 +74,12 @@
 
     private void SearchByName()
     {
-
+        products = ProductService.GetProductsByName(searchKeyword);
     }
 
     private void OnCategoryChanged(ChangeEventArgs e)
     {
-        
+        catId = Convert.ToInt32(e.Value);
+        products = ProductService.GetProductsByCategory(catId);
     }
 }
