@@ -35,10 +35,15 @@ namespace F26Week12FinalExamReview.Services
 
         public List<Product> GetProductsByCategory(int catId)
         {
-            return _context.Products
-                           .Include(p => p.Category)
-                           .Where(p => p.CategoryId == catId)
-                           .ToList();
+            if (catId == 0)
+                return _context.Products
+                               .Include(p => p.Category)
+                               .ToList();
+            else
+                return _context.Products
+                               .Include(p => p.Category)
+                               .Where(p => p.CategoryId == catId)
+                               .ToList();
         }
     }
 }
