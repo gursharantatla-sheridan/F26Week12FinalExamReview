@@ -28,6 +28,7 @@ namespace F26Week12FinalExamReview.Services
         public List<Product> GetProductsByName(string name)
         {
             return _context.Products
+                           .Include(p => p.Category)
                            .Where(p => p.ProductName!.Contains(name))
                            .ToList();
         }
@@ -35,6 +36,7 @@ namespace F26Week12FinalExamReview.Services
         public List<Product> GetProductsByCategory(int catId)
         {
             return _context.Products
+                           .Include(p => p.Category)
                            .Where(p => p.CategoryId == catId)
                            .ToList();
         }
