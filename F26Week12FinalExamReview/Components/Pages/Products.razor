@@ -1,0 +1,84 @@
+﻿<!-- Add directives and injection here -->
+@page "/products"
+@rendermode InteractiveServer
+
+@inject ProductService ProductService
+
+
+<PageTitle>Products</PageTitle>
+
+<h3>Products</h3>
+
+<div class="row mb-3">
+
+    <!-- Search box -->
+    <div class="col-md-4">
+        <label>Search by Product Name:</label>
+        <input type="text" class="form-control" @bind="searchKeyword" />
+    </div>
+
+    <!-- Search button -->
+    <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-primary w-100" @onclick="SearchByName">Search</button>
+    </div>
+
+    <!-- Category dropdown -->
+    <div class="col-md-4">
+        <label>Filter by Category:</label>
+        <select class="form-select">
+            <option value="0">-- All Categories --</option>
+            <!-- add a foreach loop here to add categories to the dropdown -->
+            @foreach (var c in categories)
+            {
+                <option value="@c.CategoryId">@c.CategoryName</option>
+            }
+        </select>
+    </div>
+</div>
+
+<!-- Products table -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Product Id</th>
+            <th>Name</th>
+            <th>Category</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- add a foreach loop here to add products to the table -->
+        @foreach (var p in products)
+        {
+            <tr>
+                <td>@p.ProductId</td>
+                <td>@p.ProductName</td>
+                <td>@p.Category!.CategoryName</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+@code {
+    private string searchKeyword = "";
+    private int catId = 0;
+
+    private List<Category> categories = new();
+    private List<Product> products = new();
+
+    protected override void OnInitialized()
+    {
+        categories = ProductService.GetCategories();
+        products = ProductService.GetProducts();
+    }
+
+    private void SearchByName()
+    {
+
+    }
+
+    private void OnCategoryChanged(ChangeEventArgs e)
+    {
+        
+    }
+}
