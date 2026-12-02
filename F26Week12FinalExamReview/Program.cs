@@ -1,4 +1,6 @@
 using F26Week12FinalExamReview.Components;
+using F26Week12FinalExamReview.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace F26Week12FinalExamReview
 {
@@ -11,6 +13,10 @@ namespace F26Week12FinalExamReview
             // Add services to the container.
             builder.Services.AddRazorComponents()
                 .AddInteractiveServerComponents();
+
+            // register the context class
+            string connStr = builder.Configuration.GetConnectionString("ProductConnection")!;
+            builder.Services.AddDbContext<ProductsContext>(options => options.UseSqlServer(connStr));
 
             var app = builder.Build();
 
